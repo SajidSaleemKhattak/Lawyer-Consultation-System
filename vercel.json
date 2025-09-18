@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "BACKEND/server.js", "use": "@vercel/node" },
+    {
+      "src": "FRONTEND/vite.config.js",
+      "use": "@vercel/static-build",
+      "config": { "distDir": "FRONTEND/dist" }
+    }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "BACKEND/server.js" },
+    { "src": "/(.*)", "dest": "FRONTEND/dist/$1" }
+  ],
+  "env": {
+    "ENABLE_SOCKETS": "false"
+  }
+}
