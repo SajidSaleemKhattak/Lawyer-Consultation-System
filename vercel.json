@@ -3,9 +3,9 @@
   "builds": [
     { "src": "BACKEND/server.js", "use": "@vercel/node" },
     {
-      "src": "FRONTEND/vite.config.js",
+      "src": "FRONTEND/package.json",
       "use": "@vercel/static-build",
-      "config": { "distDir": "FRONTEND/dist" }
+      "config": { "distDir": "dist" }
     }
   ],
   "routes": [
